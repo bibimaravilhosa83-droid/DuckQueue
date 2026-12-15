@@ -1,33 +1,33 @@
 name: Build DuckQueue
 
 on:
-  push:
-  workflow_dispatch:
+push:
+workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+build:
+runs-on: ubuntu-latest
 
-    steps:
-      - name: Baixar codigo
-        uses: actions/checkout@v4
+steps:
+  - name: Baixar codigo
+    uses: actions/checkout@v4
 
-      - name: Configurar Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
+  - name: Configurar Java
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: '25'
 
-      - name: Configurar Gradle
-        uses: gradle/gradle-build-action@v3
-        with:
-          gradle-version: '9.2.1'
+  - name: Configurar Gradle
+    uses: gradle/gradle-build-action@v3
+    with:
+      gradle-version: '9.2.1'
 
-      - name: Compilar
-        run: gradle build
+  - name: Compilar
+    run: gradle build
 
-      - name: Salvar JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: DuckQueue
-          path: build/libs/*.jar
+  - name: Salvar JAR
+    uses: actions/upload-artifact@v4
+    with:
+      name: DuckQueue
+      path: build/libs/*.jar
